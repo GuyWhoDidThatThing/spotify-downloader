@@ -12,7 +12,14 @@ RUN apk add --no-cache \
     git \
     py3-cffi \
     libffi-dev \
-    zlib-dev
+    zlib-dev \
+    curl \
+    unzip
+
+# Install Deno
+RUN curl -fsSL https://deno.land/install.sh | sh && \
+    mv /root/.deno/bin/deno /usr/local/bin/deno && \
+    chmod +x /usr/local/bin/deno
 
 # Install uv and update pip/wheel
 RUN pip install --upgrade pip uv wheel spotipy
